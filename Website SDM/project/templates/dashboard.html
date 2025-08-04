@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - Sistem Lembur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f1f1;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .logout {
+            float: right;
+            color: white;
+            text-decoration: none;
+            margin-top: -40px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li {
+            display: inline;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #3498db;
+        }
+
+        .role-info {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-left: 4px solid #2980b9;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <header style="display: flex; align-items: center; padding: 1rem 2rem; background-color: #2c3e50; color: white; gap: 1rem;">
+        <img src="{{ url_for('static', filename='logoBps1.png') }}" style="height: 100px; width: none;">
+        <h1 style="margin: 0; font-size: 1.8rem; font-weight: 700;">
+          Sistem Lembur Kerja Pegawai
+        </h1>
+      </header>
+        <a href="/logout" class="logout">Logout</a>
+        <div style="text-align: left;">
+    </header>
+    <div class="container">
+        <div class="role-info">
+            <strong>Login sebagai: </strong> {{ role }}
+        </div>
+    
+        {% if role == 'admin' %}
+        <div class="card">
+            <h2>Menu</h2>
+            <div class="menu-container">
+            <a href="/kelola-pegawai" class="menu-item"><i class="fas fa-users-cog"></i> Kelola Data Pegawai</a>
+            <a href="/input-lembur" class="menu-item">Input Data Lembur</a>
+            <a href="/cetak-spkl" class="menu-item">Cetak SPKL/Rekap Presensi</a>
+        </div>
+
+
+        {% elif role == 'operator' %}
+        <div class="card">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="/input-lembur">Input Data Lembur</a></li>
+                <li><a href="/upload-laporan">Upload Laporan Lembur</a></li>
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1" />
+    <title>Login - Sistem Lembur</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Sagoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://cdn.pixabay.com/photo/2016/10/22/17/06/gradient-1761190_1280.jpg') no-repeat center center fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: hidden;
+        }
+        .login-container {
+            background-color: #ffffff00; /* transparan/putih tergantung */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+    
+        .login-container img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+    
+        input[type="text"],
+        input[type="password"] {
+            height: 40px;
+            font-size: 16px;
+            padding: 5px 10px;
+            border: none;
+            border-top: 4px solid blue;     /* Garis tebal atas warna biru */
+            border-bottom: 1px solid black; /* Garis tipis bawah warna hitam */
+            border-radius: 20px;;
+            margin-bottom: 20px;
+            width: 300px;
+            transition: border top 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-top: 4px solid blue;
+            border-bottom: 1px solid black;
+            outline: none;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .login-box input {
+            width:  100%;
+            margin-bottom: 20px;
+            width: 300px;
+            height: 30px;
+            outline: none;
+            
+        }
+        
+        .remember-me {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        margin-bottom: 15px;
+        margin-left: 15px;
+        font-size: 13px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .remember-me label {
+            cursor: pointer;
+        }
+
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .small-text {
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div style="text-align: center;">
+        <img src="{{ url_for('static', filename='logoBps.png') }}" alt="logoBps" width="120">
+            </div>
+            <h2>Laporan Lembur<br>Pegawai</h2> 
+                {% if error %}
+                <p id="error-box" style="color: red; text-align: center;    margin-top: 5px;">{{ error }}</p>
+            {% endif %}
+
+        <form method="POST" class="login.form">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <div class="remember-me">
+                <input type="checkbox" name="remember" id="remember">
+                <label for="remember">Ingat Saya</label>
+            </div>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script>
+    function validateForm(event) {
+        const username = document.forms["loginForm"]["username"].value;
+        const password = document.forms["loginForm"]["password"].value;
+
+        if (!username || !password) {
+        alert("Username dan Password harus diisi!");
+        event.preventDefault();
+        return false;
+    }
+
+    const validUsers = ["admin", "operator"];
+    if (!validUsers.includes(username)) {
+        alert("Username tidak valid! Pilih antara: admin, operator");
+        event.preventDefault();
+        return false;
+    }
+
+    return true;
+
+    }
+
+    window.onload = function () {
+        const errorBox = document.getElementById('error-box');
+        if (errorBox) {
+            setTimeout(() => {
+                errorBox.style.opacity = '0';
+            }, 3000); 
+        }
+    };
+    </script>
+</body>
+</html>
